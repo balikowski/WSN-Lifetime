@@ -42,9 +42,11 @@ class Experiments(tk.Toplevel):
         header = ttk.Frame(body)
         header.pack(fill="x")
         ttk.Label(header,text="Porównanie algorytmów",font=("Segoe UI",-21,"bold")).pack(side="left")
-        radius = self.net.sensors[0].radius if self.net.sensors else 0
-        ttk.Label(header,text=f"{len(self.net.sensors)} czujników   •   Zasięg {radius:g} m   •   Próg {self.cfg.threshold:g}%").pack(side="right")
-        self.caption = f"{len(self.net.sensors)} czujników, promień {radius:g} m, próg {self.cfg.threshold:g}%"
+        radii = {s.radius for s in self.net.sensors}
+        radius = f"promień {next(iter(radii)):g} m" if len(radii)==1 else "różne promienie"
+        target = f"{len(self.net.pois)} POI" if self.net.pois else "powierzchnia"
+        self.caption = f"{len(self.net.sensors)} czujników, {radius}, {target}, próg {self.cfg.threshold:g}%"
+        ttk.Label(header,text=self.caption).pack(side="right")
         self.insight = ttk.Label(body,style="Quiet.TLabel")
         self.insight.pack(anchor="w",pady=(7,5))
         self.insight.configure(text=app.report.summary())

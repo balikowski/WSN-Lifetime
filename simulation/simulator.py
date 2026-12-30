@@ -14,7 +14,7 @@ class Config:
     threshold: float = 90
 
     def __post_init__(self):
-        if not all(isfinite(x) for x in vars(self).values()):
+        if not all(type(x) in (float,int) and isfinite(x) for x in vars(self).values()):
             raise ValueError("Wpisz skończone liczby.")
         if not 0 < self.threshold <= 100:
             raise ValueError("Wymagane pokrycie musi być większe od 0 i nie większe niż 100%.")
@@ -34,11 +34,13 @@ class Simulator:
     def __init__(self, network, config=Config()):
         self.network = network
         self.config = config
-        self.masks = {s.id: footprint(network.grid, s) for s in network.sensors}
+        self.total = len(network.pois) or N*N
+        self.masks = {s.id: footprint(network.grid, s, network.pois) for s in network.sensors}
         self.cost = Decimal(str(config.active_cost))
         self.sleep = Decimal(str(config.sleep_cost))
-        self.energy = dict.fromkeys(self.masks, Decimal(str(config.energy)))
-        self.active = set(self.masks)
+        self.initial = {s.id:Decimal(str(s.initial(config))) for s in network.sensors}
+        self.energy = self.initial.copy()
+        self.active = {k for k,e in self.energy.items() if e >= self.cost}
         self.history = []
         self.reason = ""
         self.refresh()
@@ -49,12 +51,12 @@ class Simulator:
         return ACTIVE if name in self.active else SLEEP
 
     def refresh(self):
-        self.coverage = covered_points(self.masks, self.active) * 100 / (N*N)
+        self.coverage = covered_points(self.masks, self.active) * 100 / self.total
         self.remaining = float(sum(self.energy.values()))
         if self.coverage < self.config.threshold:
             alive = [k for k in self.energy if self.state(k) != DEAD]
-            if covered_points(self.masks, alive)*100/(N*N) < self.config.threshold:
-                self.reason = "Nawet wszystkie sprawne czujniki nie osiągają progu."
+            if covered_points(self.masks, alive)*100/self.total < self.config.threshold:
+                self.reason = "Nawet wszystkie sprawne czujniki nie osiągają progu pokrycia."
 
     def select(self, names):
         chosen = set(names)

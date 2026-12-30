@@ -1,10 +1,13 @@
-"""Jedna maska bitowa na czujnik, 100 × 100 środków równych prostokątów."""
+"""Jedna maska bitowa na czujnik, POI lub środki 100 × 100 komórek pomiarowych."""
 from math import sqrt, ceil, floor
 
 N = 100
 
 
-def footprint(grid, sensor):
+def footprint(grid, sensor, pois=()):
+    if pois:
+        return sum(1 << i for i,(x,y) in enumerate(pois)
+                   if (x-sensor.x)**2 + (y-sensor.y)**2 <= sensor.radius**2)
     dx, dy = grid.width / N, grid.height / N
     mask = 0
     for row in range(N):

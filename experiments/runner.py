@@ -37,13 +37,20 @@ def run(net, config, options, repeats, limit, seed=None, instances=1, cancel=Non
 
     for index in range(instances):
         check()
-        network = net if seed is None else generate(net.grid,len(net.sensors),
-                                                    net.sensors[0].radius,seed+index)
+        network = net
+        if seed is not None:
+            random_net = generate(net.grid,len(net.sensors),net.sensors[0].radius,seed+index)
+            network = replace(net,sensors=tuple(replace(s,x=r.x,y=r.y)
+                                                 for s,r in zip(net.sensors,random_net.sensors)))
+        radii = {s.radius for s in network.sensors}
         params = dict(asdict(network.grid), count=len(network.sensors),
-                      radius=network.sensors[0].radius if network.sensors else 0,
+                      radius=next(iter(radii)) if len(radii)==1 else None,
                       **asdict(config))
         # Przy pustym ziarnie w GUI współrzędne pozwalają odtworzyć układ.
         params["positions"] = " ".join(f"{s.id}({s.x},{s.y})" for s in network.sensors)
+        params["poi"] = " ".join(map(str,network.pois))
+        params["radii"] = " ".join(f"{s.id}={s.radius}" for s in network.sensors)
+        params["batteries"] = " ".join(f"{s.id}={s.initial(config)}" for s in network.sensors)
         for trial in range(repeats):
             for name,base in options.items():
                 check()

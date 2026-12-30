@@ -32,19 +32,24 @@ class Problem:
         self.rng = Random(options.seed)
         self.cancel = cancel
         self.names = [s.id for s in network.sensors]
-        self.masks = [footprint(network.grid,s) for s in network.sensors]
+        self.total = len(network.pois) or N*N
+        self.masks = [footprint(network.grid,s,network.pois) for s in network.sensors]
         self.threshold = config.threshold
         # Dokładne całkowite jednostki energii także dla kosztów 0,1 itp.
-        values = [Fraction(str(x)) for x in (config.energy, config.active_cost, config.sleep_cost)]
+        values = [Fraction(str(x)) for x in (config.active_cost, config.sleep_cost,
+                                             *(s.initial(config) for s in network.sensors))]
         unit = lcm(*(x.denominator for x in values))
-        self.energy, self.cost, self.sleep = (int(x*unit) for x in values)
+        self.cost, self.sleep, *self.initial = (int(x*unit) for x in values)
 
     def check(self):
         if self.cancel and self.cancel.is_set():
             raise InterruptedError
 
     def enough(self, union):
-        return union.bit_count()*100/(N*N) >= self.threshold
+        return union.bit_count()*100/self.total >= self.threshold
+
+    def alive(self, energy):
+        return [i for i,e in enumerate(energy) if e >= self.cost]
 
     def union(self, indices):
         result = 0
@@ -58,15 +63,16 @@ class Problem:
 
 def rounds(p, choose):
     """Metody wybierające zestaw od nowa w każdej rundzie."""
-    energy = [p.energy]*len(p.names)
+    energy = p.initial.copy()
     plan = []
     for _ in range(p.opt.limit):
         p.check()
-        alive = [i for i,e in enumerate(energy) if e >= p.cost]
+        alive = p.alive(energy)
         if not p.enough(p.union(alive)):
             break
-        chosen = set(choose(p, alive, energy))
-        plan.append(sum(1<<i for i in chosen))
-        for i in alive:
-            energy[i] -= p.cost if i in chosen else p.sleep
+        chosen = sum(1<<i for i in choose(p,alive,energy))
+        plan.append(chosen)
+        for i,e in enumerate(energy):
+            if e >= p.cost:
+                energy[i] -= p.cost if chosen & (1<<i) else p.sleep
     return plan

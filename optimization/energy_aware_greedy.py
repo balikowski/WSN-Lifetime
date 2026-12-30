@@ -7,7 +7,6 @@ def choose(p, alive, energy):
     union = 0
     while not p.enough(union):
         p.check()
-        # Mianownik E_max jednakowy dla wszystkich, nie zmienia kolejności.
         def score(j):
             gain = (p.masks[j] & ~union).bit_count()
             return gain * energy[j]

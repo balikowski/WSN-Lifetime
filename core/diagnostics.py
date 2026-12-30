@@ -1,6 +1,6 @@
 """Diagnostyka geometrii sieci przed pierwszą rundą."""
 from dataclasses import dataclass
-from core.coverage import N
+from fractions import Fraction
 
 
 @dataclass(frozen=True)
@@ -22,20 +22,21 @@ class Diagnosis:
 def diagnose(sim):
     # Suma prefiksu i sufiksu daje pokrycie po usunięciu jednego sensora.
     prefix = [0]
-    for mask in sim.masks.values():
-        prefix.append(prefix[-1] | mask)
+    names = [name for name in sim.masks if name in sim.active]
+    for name in names:
+        prefix.append(prefix[-1] | sim.masks[name])
     def percent(mask):
-        return mask.bit_count()*100/(N*N)
+        return mask.bit_count()*100/sim.total
     maximum = percent(prefix[-1])
-    avg = sum(mask.bit_count() for mask in sim.masks.values())/(N*N)
+    avg = sum(sim.masks[name].bit_count() for name in names)/sim.total
     if maximum < sim.config.threshold:
         return Diagnosis(maximum, {}, 0, avg)
     suffix = 0
     critical = {}
-    for i,name in reversed(list(enumerate(sim.masks))):
+    for i,name in reversed(list(enumerate(names))):
         remaining = percent(prefix[i] | suffix)
         if remaining < sim.config.threshold:
             critical[name] = remaining
         suffix |= sim.masks[name]
-    ceiling = int(next(iter(sim.energy.values())) // sim.cost) if critical else None
+    ceiling = min((Fraction(sim.energy[k]) // Fraction(sim.cost) for k in critical),default=None)
     return Diagnosis(maximum, critical, ceiling, avg)

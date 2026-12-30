@@ -1,0 +1,22 @@
+[siec]
+kolumny = 20
+wiersze = 20
+krok = 5
+energia = 10
+koszt_pracy = 1
+koszt_snu = 0
+prog = 100
+
+[czujniki]
+# ID = x y promień [energia]
+S1 = 15 30 18
+S2 = 30 35 18
+S3 = 40 75 18
+S4 = 60 75 18
+S5 = 70 35 18
+S6 = 85 30 18
+
+[poi]
+P1 = 20 25
+P2 = 50 80
+P3 = 80 25

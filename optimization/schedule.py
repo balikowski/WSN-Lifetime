@@ -4,7 +4,7 @@ from .greedy_coverage import choose
 
 def covers(p):
     # Każdy gen wskazuje kompletny zestaw spełniający próg.
-    ids = list(range(len(p.names)))
+    ids = p.alive(p.initial)
     if not p.enough(p.union(ids)):
         return []
     first = choose(p, ids, None)
@@ -24,8 +24,8 @@ def covers(p):
 
 def play(p, genes):
     """Powtarzaj cykl, zastępując niewykonalne wiersze innymi z cyklu."""
-    energy = [p.energy]*len(p.names)
-    alive = (1<<len(energy))-1
+    energy = p.initial.copy()
+    alive = sum(1<<i for i in p.alive(energy))
     plan = []
     for t in range(p.opt.limit):
         p.check()
@@ -35,7 +35,8 @@ def play(p, genes):
                 break
         else:
             # Gdy cykl nie wystarcza, wykorzystaj pozostałe sprawne sensory.
-            if not p.enough(p.union(i for i,e in enumerate(energy) if e >= p.cost)):
+            remaining = p.alive(energy)
+            if not p.enough(p.union(remaining)):
                 break
             row = alive
         plan.append(row)

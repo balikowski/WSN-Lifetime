@@ -52,6 +52,16 @@ def draw(canvas, network: Network, ranges: bool, labels: bool, sim=None, critica
     canvas.create_rectangle(left, top, right, bottom, outline="#829bb1", tags="border")
     canvas.create_text(w/2, bottom+25, text=f"{g.width:g} m", fill="#435b70")
     canvas.create_text(left-28, h/2, text=f"{g.height:g} m", angle=90, fill="#435b70")
+    if sim and network.pois:
+        covered = 0
+        for name in sim.active:
+            covered |= sim.masks[name]
+        for i,(px,py) in enumerate(network.pois):
+            x,y = left+px*scale,top+py*scale
+            color = "#007950" if covered & (1<<i) else "#c42131"
+            canvas.create_polygon(x,y-8,x+8,y,x,y+8,x-8,y,fill=color,outline=BG,tags="poi")
+            if labels:
+                canvas.create_text(x,y+15,text=f"P{i+1}",fill=color,tags="poi_label")
     for sensor, x, y in points:
         color = {"ACTIVE": SENSOR, "SLEEP": "#d68a15", "DEAD": "#88939e"}[sim.state(sensor.id)] if sim else SENSOR
         canvas.create_oval(x-5, y-5, x+5, y+5, fill=color, outline=BG, width=1.5, tags="sensor")

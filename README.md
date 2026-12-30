@@ -1,102 +1,60 @@
-# Instrukcja obsługi
+# Maksymalizacja czasu życia sieci sensorowej
 
-Rozpakuj ZIP. W folderze projekt uruchom python main.py (Windows także py main.py). Python 3.10+ z Tkinterem, bez pakietów zewnętrznych.
+Aplikacja porównuje harmonogramy pracy czujników. Wynik to liczba pełnych rund, przez które sieć obserwuje wymaganą część obszaru lub punktów zainteresowania (POI). Opis algorytmów i warunków zaliczenia rundy znajduje się w [dokumentacji projektu](PROJEKT.md).
 
-## Porównanie w GUI
+## Uruchomienie
 
-1. Aby odtworzyć dołączony przykład, w zakładce Sieć ustaw promień 42 m, pozostaw 15 sensorów, ziarno 42 i siatkę 20 × 20 po 5 m. Kliknij Generuj sieć. Domyślne 24 m daje inne wyniki.
-2. W zakładce Symulacja ustaw wymagane pokrycie i koszty, zatwierdź przez Zastosuj i resetuj. Parametry poszczególnych metod można zmienić w zakładce Algorytm.
-3. Kliknij Eksperymenty nad mapą. Otwarcie wstrzymuje symulację. Seria korzysta z zatwierdzonej geometrii i konfiguracji, startuje z pełną energią i nie zmienia historii głównej symulacji.
-4. Wybierz metody i powtórzenia. Przycisk „Więcej ustawień” odsłania limit rund i opcje nowych sieci. Limit w tym oknie zastępuje indywidualne limity. Odznaczone „Nowe sieci” oznacza ten sam układ co na mapie. Zaznaczenie losuje nowe układy o takich samych wymiarach, liczbie i promieniu sensorów. Kolejne ziarna sieci to z, z+1 itd. Każda metoda otrzymuje te same układy. Ziarno metody rośnie o 1 przy każdym powtórzeniu na danej sieci.
-5. Uruchom serię. Przerwanie pozostawia ukończone próby, więc sprawdź N przed porównaniem. Następna seria lub zamknięcie okna usuwa wyniki z pamięci. Zapisz je wcześniej przez Eksportuj. Do wyboru są dwa pliki CSV lub wszystkie wykresy w jednym SVG. Przykład znajduje się w results/porownanie.svg.
+Rozpakuj archiwum. Potrzebny jest Python 3.10 lub nowszy z Tkinterem. Program korzysta wyłącznie z biblioteki standardowej. W katalogu z plikiem `main.py` wykonaj jedno z poleceń.
 
-## Interpretacja
-
-N to liczba prób. Wiersz tabeli opisuje wszystkie próby metody łącznie, także z różnych sieci. Odchylenie standardowe rund liczone jest z próby, dla N=1 pozostaje puste. Limit podaje liczbę prób uciętych przed wyczerpaniem możliwości sieci. Wchodzą do statystyk z liczbą zaobserwowanych rund. Wynik 0 oznacza brak wymaganego pokrycia na starcie. Średnie pokrycie i liczbę aktywnych wyliczamy najpierw po rundach, potem po próbach z co najmniej jedną rundą. Energia to zużycie od początku do końca próby. Czas w sekundach obejmuje planowanie, bez odtwarzania i GUI.
-
-CSV używa UTF-8 z BOM, średnika i przecinka dziesiętnego. Plik prób zawiera także parametry, pozycje i ziarna. Metody deterministyczne na jednej sieci dają ten sam czas życia w każdej próbie. Do badania zmienności rozmieszczenia użyj wielu sieci.
-
-python benchmark.py uruchamia przykład na jednej sieci z trzema powtórzeniami każdej metody i nadpisuje results/proby.csv oraz results/statystyki.csv. Dołączone pliki zawierają wynik uruchomienia testowego. Czas obliczeń zależy od komputera.
-
-Kod serii znajduje się w experiments/runner.py, eksport w experiments/exporter.py, okno w gui/experiments.py.
-
-
-Rozpakuj ZIP. Uruchom z katalogu projekt w Pythonie 3.10+ z Tkinterem.
-
-    python main.py
-    python compare.py
-    python -m unittest -v
-
-Pierwsze polecenie uruchamia aplikację, drugie porównuje algorytmy i weryfikuje plany symulatorem, trzecie uruchamia testy. Wszystkie korzystają z biblioteki standardowej.
-
-## Szybka weryfikacja
-
-1. W zakładce Sieć wpisz 42 m jako promień i pozostaw ziarno 42. Kliknij Generuj sieć.
-2. W zakładce Algorytm wybierz metodę. Zmiana metody resetuje energię i historię bez zmiany położenia. Po zmianie parametrów kliknij Zastosuj i resetuj.
-3. Kliknij Następna runda, aby obliczyć plan i wykonać pierwszy krok. Start odtwarza go automatycznie. Pauza podczas obliczeń anuluje je. Podczas odtwarzania zachowuje pozycję. W zakładce Symulacja możesz skrócić odstęp do 10 ms.
-4. W zakładce Historia porównaj pokrycie przed rozliczeniem i energię po rundzie. Mapa pokazuje stan po rozliczeniu. Ręczne przełączanie jest dostępne w trybie Ręcznie.
-
-## Gdzie sprawdzić kod
-
-Każdy z poniższych plików w optimization/ ma funkcję solve(p).
-
-| Plik | Sposób wyboru czujników |
+| Polecenie | Działanie |
 | --- | --- |
-| all_active.py | Wszystkie zdolne do pracy w danej rundzie. |
-| random_search.py | Losowe kolejności, najkrótszy znaleziony prefiks osiągający próg. |
-| greedy_coverage.py | Maksymalny przyrost liczby obserwowanych punktów. |
-| energy_aware_greedy.py | Maksymalny iloczyn przyrostu pokrycia i pozostałej energii. |
-| simulated_annealing.py | Zmiana jednego genu, akceptacja pogorszenia z prawdopodobieństwem exp(delta/T), chłodzenie geometryczne. |
-| genetic_algorithm.py | Turniej trzech osobników, krzyżowanie jednopunktowe, mutacja genów, jeden elitarny osobnik. |
+| `python main.py` | Uruchamia aplikację |
+| `python compare.py` | Porównuje sześć metod przy promieniach 24 i 42 m oraz sprawdza poprawność planów |
+| `python -m unittest -v` | Uruchamia testy |
+| `python benchmark.py` | Wykonuje po trzy próby każdej metody i nadpisuje `results/proby.csv` oraz `results/statystyki.csv` |
 
-registry.py wiąże nazwy metod z funkcjami. base.py przechowuje parametry i rozlicza energię w całkowitych jednostkach. Wiersz planu to maska bitowa, bit i odpowiada sensorowi na pozycji i. Problem.decode zamienia maskę na identyfikatory. objective.py odtwarza harmonogram na niezależnym symulatorze.
+W systemie Windows można użyć `py` zamiast `python`.
 
-SA i GA korzystają z schedule.py. Pula zawiera zestaw zachłanny i losowe zestawy spełniające próg. Chromosom koduje cykl do 16 rund, każdy gen oznacza jeden zestaw. Przy rozładowaniu czujnika dekoder szuka kolejnego wykonalnego zestawu w cyklu. Jeśli go brak, włącza wszystkie sprawne sensory. Wynik to liczba pełnych rund do utraty pokrycia lub osiągnięcia limitu. Cykliczne kodowanie ogranicza przestrzeń poszukiwań. Nie gwarantuje optimum. Osiągnięcie limitu oznacza dolne ograniczenie czasu życia.
+## Przykład z trzema punktami
 
-## Parametry algorytmów
+1. Kliknij **Wczytaj TXT** i wskaż [examples/punkty.txt](examples/punkty.txt). Na mapie pojawi się sześć czujników i trzy punkty.
+2. W trybie **Ręcznie** kliknij S1. P1 pozostanie pokryty przez S2. Po wyłączeniu także S2 punkt zmieni kolor na czerwony, a pokrycie spadnie do 66,67%. Kliknij **Reset**.
+3. W zakładce **Algorytm** wybierz **Simulated Annealing** i kliknij **Następna runda**. Zobacz, które czujniki pracują. Przycisk **Start** odtwarza resztę planu. **Pauza** wstrzymuje odtwarzanie, a podczas obliczeń anuluje planowanie.
+4. Sprawdź **Historię** i kliknij **Eksportuj CSV** przed zmianą metody. Porównaj z [przykładowym przebiegiem SA](results/punkty.csv). Powtórz próbę z **Genetic Algorithm**.
+5. Otwórz **Eksperymenty** i kliknij **Uruchom serię**. Przy ustawieniach początkowych All Active działa 10 rund, a obie metaheurystyki osiągają 20. Każdy punkt widzą dwa czujniki z zapasem po 10 rund. Przy bezpłatnym śnie można je zmieniać i utrzymać pełne pokrycie przez 20 rund.
 
-Ziarno algorytmu jest niezależne od ziarna sieci. Limit rund 1–100000 dotyczy metod automatycznych. Próby 1–1000 dotyczą każdej rundy Random Search oraz budowania puli SA i GA. SA ma 1–100000 iteracji, temperaturę początkową większą od 0 do 1e9 i współczynnik chłodzenia w (0,1). GA ma populację 4–500, 1–10000 pokoleń i prawdopodobieństwo mutacji od 0 do 1. Duże sieci i budżety wydłużają obliczenia.
+## Własna sieć
 
-## Tryb ręczny i zasady symulacji
-## Przykład
+- **Sieć** ustala wymiary, liczbę czujników, promień pomiaru i ziarno losowania. **Generuj sieć** losuje nowe czujniki w różnych węzłach siatki, również na brzegu. Puste ziarno oznacza nowy losowy układ. POI pozostają na miejscu. **Zmień tylko promień** przypisuje wskazany promień wszystkim czujnikom bez zmiany współrzędnych.
+- **Rozmieszczenie** pozwala wpisywać współrzędne w metrach, dodawać i usuwać wiersze czujników oraz POI i nadać czujnikom indywidualne parametry. Początek układu jest w lewym górnym rogu. X rośnie w prawo, Y w dół.
+- **Symulacja** określa wymagane pokrycie, energię oraz koszty pracy i snu. Odstęp 10–60 000 ms zmienia tylko tempo odtwarzania. Zatwierdź przez **Zastosuj i resetuj**.
+- **Algorytm** udostępnia parametry wybranej metody. Ziarno metody jest niezależne od ziarna sieci. Po edycji kliknij **Zastosuj i resetuj**. Zmiana metody przywraca początkowe baterie i kasuje historię. Położenie pozostaje bez zmian.
+- **Zapisz TXT** zapisuje zatwierdzoną geometrię i warunki początkowe. **Wczytaj TXT** rozpoczyna nową symulację z wybraną obecnie metodą. Plik nie zawiera historii, ustawień algorytmu ani tempa odtwarzania.
 
-1. Wybierz tryb Ręcznie przy domyślnych ustawieniach sieci. Domyślna sieć ma 15 czujników, promień 24 m, ziarno 42 i pole 100 × 100 m.
-2. Przy progu 90% kliknij „Następna runda”. Każdy aktywny czujnik zużyje jedną jednostkę. Sprawdź zakładkę Historia.
-3. W zakładce Symulacja wpisz 95 w polu „Wymagane pokrycie (%)” i kliknij „Zastosuj i resetuj”. Przy pokryciu 93,17% ten sam układ nie może zaliczyć żadnej rundy.
-4. Wróć do 90%, zresetuj i kliknij Start. Bez zmian aktywności sieć działa 100 rund. Kliknięcie czujnika wstrzymuje symulację i zmienia jego stan. Najedź na punkt, aby odczytać energię. Po zmianie ręcznej można obudzić czujniki przed próbą kolejnej rundy.
+## Format pliku TXT
 
-## Parametry
+Plik ma kodowanie UTF-8. Za wzór służy [punkty.txt](examples/punkty.txt). Liczby w wierszu oddzielaj spacjami. Dopuszczalny jest przecinek lub kropka dziesiętna.
 
-Reset stosuje parametry symulacji na bieżącym układzie, przywraca pełną energię, wybudza czujniki i kasuje historię. Zmiany w zakładce Sieć wymagają przycisku „Generuj sieć”, który stosuje też parametry symulacji. Puste ziarno daje losowy układ. Czujniki leżą w unikalnych węzłach siatki, łącznie z brzegiem. Maksymalnie 200 × 200 pól i 2000 czujników.
+| Sekcja | Zawartość |
+| --- | --- |
+| `[siec]` | `kolumny` i `wiersze` od 1 do 200, `krok` w metrach od 0,01 do 10 000, `energia`, `koszt_pracy`, `koszt_snu` oraz `prog` w procentach |
+| `[czujniki]` | Jeden czujnik w wierszu, np. `S1 = 15 30 18`. Kolejne liczby to X, Y i promień pomiaru. Opcjonalna czwarta liczba zastępuje domyślną energię. Maksymalnie 2000 czujników |
+| `[poi]` | Jeden punkt w wierszu, np. `P1 = 20 25`. Mapa numeruje punkty od 1 według kolejności wierszy. Maksymalnie 10 000 punktów. Pusta lub pominięta sekcja włącza pomiar powierzchni |
 
-Próg jest w procentach (powyżej 0 do 100 włącznie), można użyć przecinka lub kropki. Pokrycie to odsetek środków 100 × 100 równych komórek pomiarowych wewnątrz zasięgu przynajmniej jednego aktywnego czujnika. To przybliżenie powierzchni niezależne od siatki rozmieszczenia. Równość z progiem wystarcza. Przełączniki widoku nie zmieniają obliczeń.
+Identyfikator czujnika zaczyna się literą łacińską, może zawierać cyfry, podkreślenie i łącznik. Maksymalna długość to 32 znaki. Każdy czujnik musi mieć inny identyfikator i położenie.
 
-Każda pełna runda wymaga dostatecznego pokrycia przed pobraniem energii. W przeciwnym razie symulacja kończy się bez naliczania rundy ani kosztu. Jeżeli nawet wszystkie sprawne czujniki nie wystarczą, koniec jest zgłaszany od razu. DEAD oznacza energię poniżej kosztu pełnej rundy aktywnej, także gdy pozostała niewielka rezerwa. Taki czujnik nie pobiera już energii. Historia pokazuje pokrycie i liczbę aktywnych podczas rundy oraz energię po rundzie. Mapa pokazuje stan po rozliczeniu. Odstęp w ms steruje tylko szybkością odtwarzania.
+## Mapa i pokrycie
 
-## Kod
+Ciemnoniebieski czujnik pracuje, pomarańczowy śpi, szary ma za mało energii na kolejną rundę pracy. Czerwony pierścień wskazuje czujnik krytyczny, którego wyłączenie na starcie uniemożliwiłoby osiągnięcie progu. Najedź na czujnik, aby sprawdzić pozostałą energię. Zielone romby oznaczają pokryte POI, czerwone oznaczają punkty poza zasięgiem aktywnych czujników.
 
-- core – geometria, generowanie i maski pokrycia
-- simulation/simulator.py – konfiguracja, stany, energia, historia
-- optimization/objective.py – ocena sekwencji zbiorów ID przez liczbę poprawnych rund
-- gui – interfejs Tkinter i mapa
-- tests – uruchom python -m unittest -v
+Promień pomiaru określa widoczność punktów. Przełączniki pod mapą wpływają wyłącznie na rysunek.
 
-Harmonogram podawany do evaluate obejmuje po jednym zbiorze aktywnych ID na rundę. Nieznany lub niesprawny czujnik powoduje ValueError.
+## Wyniki i porównania
 
-## Formularz algorytmu
+**Eksportuj CSV** zapisuje po jednym wierszu na ukończoną rundę. Pokrycie i aktywne ID dotyczą początku rundy. Baterie poszczególnych czujników, np. `S1_bateria`, i suma pozostałej energii dotyczą końca rundy. Mapa przedstawia stan po rozliczeniu. Gdy sieć od początku nie spełnia progu, wiersz diagnostyczny ma puste pole rundy. Plik używa UTF-8 z BOM, średnika i przecinka dziesiętnego.
 
-Pola zależą od wybranej metody. W trakcie sesji każdy algorytm pamięta swoje wartości, w tym limit rund. Po zmianie metody symulacja resetuje się. Przy powrocie do metody błędne pola odzyskują wartości domyślne.
+**Eksperymenty** wstrzymują odtwarzanie. Każda próba zaczyna się od początkowej energii, historia głównego okna pozostaje bez zmian. W zakładkach można porównać liczbę rund, czas obliczeń, odchylenie standardowe, pokrycie, aktywność i zużycie energii. Wykres czasu życia pokazuje średnią ciemnym znacznikiem i zakres od minimum do maksimum jasnym odcinkiem.
 
-## Diagnostyka i mapa
+W **Więcej ustawień** wybierz wspólny limit rund i opcjonalnie **Nowe sieci**. Program zmienia wtedy położenie czujników, zachowując ich parametry i położenie POI. Każda metoda otrzymuje te same układy. Ziarno sieci rośnie o 1 po zmianie układu, ziarno metody rośnie o 1 przy każdym powtórzeniu na danej sieci. Zapisz tabelę prób, statystyki CSV lub wykresy SVG przed rozpoczęciem nowej serii albo zamknięciem okna.
 
-Czerwony pierścień oznacza czujnik krytyczny dla początkowej geometrii sieci i zatwierdzonego progu. Kolor środka oznacza aktualny stan. Najedź na czujnik, aby zobaczyć jego energię i, dla czujnika krytycznego, pokrycie po wyłączeniu tylko tego urządzenia. Obliczenie maksymalnej liczby rund zakłada jednakową energię początkową i koszt pracy. Brak krytycznych czujników nie gwarantuje wydłużenia życia.
-
-Aby porównać dwa promienie bez zmiany położenia urządzeń, zmień wartość w zakładce Sieć i kliknij „Zmień tylko promień”. Rozpocznie to nową symulację z zatwierdzeniem parametrów energetycznych i wyczyszczeniem historii. Pozostałe pola geometrii są stosowane przez „Generuj sieć”.
-
-W eksperymentach ciemny znacznik oznacza średnią liczbę rund. Jaśniejszy odcinek łączy minimum i maksimum na tej samej skali. Przy braku rozrzutu widoczny jest sam znacznik.
-
-## Eksport jednego uruchomienia
-
-W głównym oknie kliknij „Eksportuj CSV” obok „Eksperymenty”. Możesz zapisać przebieg po pierwszej rundzie lub po zakończeniu symulacji. Podczas odtwarzania eksport włącza pauzę. Kliknij Start, aby kontynuować. Zapisz wyniki przed resetem, zmianą metody lub generowaniem kolejnej sieci.
-
-Każdy wiersz odpowiada jednej ukończonej rundzie. Aktywne ID i pokrycie dotyczą początku rundy, energia pozostała jej końca. Kolumny z konfiguracją odnoszą się do zastosowanych parametrów. Czas planowania dotyczy całego planu i nie obejmuje animacji. W trybie ręcznym nie jest mierzony. Dla sieci niewykonalnej od początku plik ma jeden wiersz diagnostyczny z pustą kolumną runda. Status „limit rund” oznacza, że sieć mogła działać dłużej. CSV używa średnika i przecinka dziesiętnego.
+Dołączone [porównanie](results/porownanie.svg) dotyczy domyślnego układu po uruchomieniu programu, z promieniem 42 m i progiem 90%. Warto zmienić sam promień na 24 m. Pięć czujników staje się wtedy krytycznych i wszystkie metody uzyskują 100 rund.

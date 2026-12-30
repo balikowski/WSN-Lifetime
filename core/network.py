@@ -1,6 +1,7 @@
 """Model niezależny od Tkintera. Wszystkie odległości są w metrach."""
 from dataclasses import dataclass
 from math import isfinite
+import re
 
 
 @dataclass(frozen=True)
@@ -40,9 +41,36 @@ class Sensor:
     x: float
     y: float
     radius: float
+    energy: float | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.id,str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,31}",self.id):
+            raise ValueError("ID czujnika musi zaczynać się literą, np. S1.")
+        if not 0 < self.radius <= 100000:
+            raise ValueError("Promień musi być dodatni i nie większy niż 100 000 m.")
+        if self.energy is not None and (not isfinite(self.energy) or self.energy < 0):
+            raise ValueError("Energia czujnika nie może być ujemna.")
+
+    def initial(self, config):
+        return config.energy if self.energy is None else self.energy
 
 
 @dataclass(frozen=True)
 class Network:
     grid: Grid
     sensors: tuple[Sensor, ...]
+    pois: tuple[tuple[float, float], ...] = ()
+
+    def __post_init__(self):
+        if len(self.sensors) > 2000 or len(self.pois) > 10000:
+            raise ValueError("Dopuszczalne jest do 2000 czujników i 10 000 POI.")
+        if len({s.id for s in self.sensors}) != len(self.sensors):
+            raise ValueError("Identyfikatory czujników muszą być unikalne.")
+        if len(set(self.pois)) != len(self.pois):
+            raise ValueError("Punkty POI nie mogą się powtarzać.")
+        points = [(s.x,s.y) for s in self.sensors]
+        if len(set(points)) != len(points):
+            raise ValueError("Każdy czujnik powinien mieć osobne położenie.")
+        for x,y in (*self.pois, *points):
+            if not (0 <= x <= self.grid.width and 0 <= y <= self.grid.height):
+                raise ValueError(f"Punkt ({x}, {y}) leży poza obszarem sieci.")
