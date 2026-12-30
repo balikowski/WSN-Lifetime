@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="916" viewBox="0 0 1160 916" font-family="DejaVu Sans" font-size="13">
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="28" fill="#18354c" font-size="19" font-weight="bold">Porównanie algorytmów</text>
+<text x="12" y="52">15 czujników, promień 42 m, próg 90%  •  3 powtórzenia każdej metody  •  18 prób</text>
+<text x="12" y="73">Próby zatrzymane przez limit rund: 0. Wyniki tych prób są dolnymi oszacowaniami.</text>
+<g transform="translate(0 86)">
+<text x="12" y="25" text-anchor="start" fill="#546d80" font-weight="bold">Algorytm</text>
+<rect x="0" y="44.0" width="1160" height="55.33333333333334" fill="#f5f8f9"/>
+<text x="12" y="75.66666666666667" text-anchor="start" fill="#18354c" font-weight="normal">Energy-Aware Greedy</text>
+<text x="12" y="131.0" text-anchor="start" fill="#18354c" font-weight="normal">Random Search</text>
+<rect x="0" y="154.66666666666669" width="1160" height="55.333333333333314" fill="#f5f8f9"/>
+<text x="12" y="186.33333333333334" text-anchor="start" fill="#18354c" font-weight="normal">Greedy Coverage</text>
+<text x="12" y="241.66666666666669" text-anchor="start" fill="#18354c" font-weight="normal">Simulated Annealing</text>
+<rect x="0" y="265.3333333333333" width="1160" height="55.33333333333337" fill="#f5f8f9"/>
+<text x="12" y="297.0" text-anchor="start" fill="#18354c" font-weight="normal">Genetic Algorithm</text>
+<text x="12" y="352.33333333333337" text-anchor="start" fill="#18354c" font-weight="normal">All Active</text>
+<text x="173" y="25" text-anchor="start" fill="#006c61" font-weight="bold">Średnia liczba rund</text>
+<rect x="173" y="70.66666666666667" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="456.43079584775086" y="68.66666666666667" width="0.0" height="6.0" fill="#65b6ab"/>
+<rect x="452.43079584775086" y="65.66666666666667" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">281,00</text>
+<rect x="173" y="126.0" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="452.3961937716263" y="124.0" width="5.043252595155707" height="6.0" fill="#65b6ab"/>
+<rect x="450.7497116460035" y="121.0" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">279,33</text>
+<rect x="173" y="181.33333333333334" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="446.34429065743944" y="179.33333333333334" width="0.0" height="6.0" fill="#65b6ab"/>
+<rect x="442.34429065743944" y="176.33333333333334" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">271,00</text>
+<rect x="173" y="236.66666666666669" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="424.15397923875435" y="234.66666666666669" width="37.32006920415222" height="6.0" fill="#65b6ab"/>
+<rect x="439.6545559366609" y="231.66666666666669" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">268,33</text>
+<rect x="173" y="292.0" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="421.1280276816609" y="290.0" width="43.37197231833909" height="6.0" fill="#65b6ab"/>
+<rect x="435.95617070693766" y="287.0" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">264,67</text>
+<rect x="173" y="347.33333333333337" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="273.8650519031142" y="345.33333333333337" width="0.0" height="6.0" fill="#65b6ab"/>
+<rect x="269.8650519031142" y="342.33333333333337" width="8.0" height="12.0" fill="#006c61"/>
+<text x="529.5" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">100,00</text>
+<text x="543.5" y="25" text-anchor="start" fill="#476578" font-weight="bold">Czas obliczeń (s)</text>
+<rect x="543.5" y="70.66666666666667" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="68.66666666666667" width="26.708505563324593" height="6.0" fill="#476578"/>
+<text x="841.5" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">0,01776</text>
+<rect x="543.5" y="126.0" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="124.0" width="83.02153435301602" height="6.0" fill="#476578"/>
+<text x="841.5" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">0,05520</text>
+<rect x="543.5" y="181.33333333333334" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="179.33333333333334" width="22.021700396581195" height="6.0" fill="#476578"/>
+<text x="841.5" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">0,01464</text>
+<rect x="543.5" y="236.66666666666669" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="234.66666666666669" width="177.19399032767956" height="6.0" fill="#476578"/>
+<text x="841.5" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">0,11781</text>
+<rect x="543.5" y="292.0" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="290.0" width="226.0" height="6.0" fill="#476578"/>
+<text x="841.5" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">0,15026</text>
+<rect x="543.5" y="347.33333333333337" width="226.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="345.33333333333337" width="4.766714913580472" height="6.0" fill="#476578"/>
+<text x="841.5" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">0,00317</text>
+<text x="855.5" y="25" text-anchor="start" fill="#476578" font-weight="bold">Odch. standardowe</text>
+<rect x="855.5" y="70.66666666666667" width="213.5" height="2.0" fill="#dce6e9"/>
+<text x="1134.0" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">0,00</text>
+<rect x="855.5" y="126.0" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="124.0" width="24.36391267385477" height="6.0" fill="#476578"/>
+<text x="1134.0" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">2,52</text>
+<rect x="855.5" y="181.33333333333334" width="213.5" height="2.0" fill="#dce6e9"/>
+<text x="1134.0" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">0,00</text>
+<rect x="855.5" y="236.66666666666669" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="234.66666666666669" width="179.6471758434002" height="6.0" fill="#476578"/>
+<text x="1134.0" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">18,56</text>
+<rect x="855.5" y="292.0" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="290.0" width="213.5" height="6.0" fill="#476578"/>
+<text x="1134.0" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">22,05</text>
+<rect x="855.5" y="347.33333333333337" width="213.5" height="2.0" fill="#dce6e9"/>
+<text x="1134.0" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">0,00</text>
+<text x="12" y="398" text-anchor="start" fill="#546d80" font-weight="normal">Ciemny znacznik pokazuje średnią rund, a jasny odcinek zakres od minimum do maksimum.</text>
+</g>
+<g transform="translate(0 496)">
+<text x="12" y="25" text-anchor="start" fill="#546d80" font-weight="bold">Algorytm</text>
+<rect x="0" y="44.0" width="1160" height="55.33333333333334" fill="#f5f8f9"/>
+<text x="12" y="75.66666666666667" text-anchor="start" fill="#18354c" font-weight="normal">Energy-Aware Greedy</text>
+<text x="12" y="131.0" text-anchor="start" fill="#18354c" font-weight="normal">Random Search</text>
+<rect x="0" y="154.66666666666669" width="1160" height="55.333333333333314" fill="#f5f8f9"/>
+<text x="12" y="186.33333333333334" text-anchor="start" fill="#18354c" font-weight="normal">Greedy Coverage</text>
+<text x="12" y="241.66666666666669" text-anchor="start" fill="#18354c" font-weight="normal">Simulated Annealing</text>
+<rect x="0" y="265.3333333333333" width="1160" height="55.33333333333337" fill="#f5f8f9"/>
+<text x="12" y="297.0" text-anchor="start" fill="#18354c" font-weight="normal">Genetic Algorithm</text>
+<text x="12" y="352.33333333333337" text-anchor="start" fill="#18354c" font-weight="normal">All Active</text>
+<text x="173" y="25" text-anchor="start" fill="#006c61" font-weight="bold">Pokrycie (%)</text>
+<rect x="173" y="70.66666666666667" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="68.66666666666667" width="272.03516530135005" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="63.66666666666667" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">93,32</text>
+<rect x="173" y="126.0" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="124.0" width="267.14495791995" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="119.0" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">91,64</text>
+<rect x="173" y="181.33333333333334" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="179.33333333333334" width="274.78747676104996" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="174.33333333333334" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">94,27</text>
+<rect x="173" y="236.66666666666669" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="234.66666666666669" width="276.0965672025" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="229.66666666666669" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">94,72</text>
+<rect x="173" y="292.0" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="290.0" width="272.5172683772" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="285.0" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">93,49</text>
+<rect x="173" y="347.33333333333337" width="291.5" height="2.0" fill="#dce6e9"/>
+<rect x="173" y="345.33333333333337" width="291.5" height="6.0" fill="#006c61"/>
+<rect x="434.35" y="340.33333333333337" width="2.0" height="16.0" fill="#c05c19"/>
+<text x="529.5" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">100,00</text>
+<text x="543.5" y="25" text-anchor="start" fill="#476578" font-weight="bold">Aktywne czujniki</text>
+<rect x="543.5" y="70.66666666666667" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="68.66666666666667" width="57.489917030666675" height="6.0" fill="#476578"/>
+<text x="841.5" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">3,70</text>
+<rect x="543.5" y="126.0" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="124.0" width="53.82519889866671" height="6.0" fill="#476578"/>
+<text x="841.5" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">3,47</text>
+<rect x="543.5" y="181.33333333333334" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="179.33333333333334" width="56.40147601533329" height="6.0" fill="#476578"/>
+<text x="841.5" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">3,63</text>
+<rect x="543.5" y="236.66666666666669" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="234.66666666666669" width="74.77943070133335" height="6.0" fill="#476578"/>
+<text x="841.5" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">4,81</text>
+<rect x="543.5" y="292.0" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="290.0" width="74.37921157200003" height="6.0" fill="#476578"/>
+<text x="841.5" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">4,79</text>
+<rect x="543.5" y="347.33333333333337" width="233.0" height="2.0" fill="#dce6e9"/>
+<rect x="543.5" y="345.33333333333337" width="233.0" height="6.0" fill="#476578"/>
+<text x="841.5" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">15,00</text>
+<text x="855.5" y="25" text-anchor="start" fill="#476578" font-weight="bold">Zużyta energia</text>
+<rect x="855.5" y="70.66666666666667" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="68.66666666666667" width="193.1748" height="6.0" fill="#476578"/>
+<text x="1134.0" y="75.66666666666667" text-anchor="end" fill="#18354c" font-weight="normal">1357,20</text>
+<rect x="855.5" y="126.0" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="124.0" width="180.93413333333342" height="6.0" fill="#476578"/>
+<text x="1134.0" y="131.0" text-anchor="end" fill="#18354c" font-weight="normal">1271,20</text>
+<rect x="855.5" y="181.33333333333334" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="179.33333333333334" width="171.99559999999997" height="6.0" fill="#476578"/>
+<text x="1134.0" y="186.33333333333334" text-anchor="end" fill="#18354c" font-weight="normal">1208,40</text>
+<rect x="855.5" y="236.66666666666669" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="234.66666666666669" width="210.73873333333336" height="6.0" fill="#476578"/>
+<text x="1134.0" y="241.66666666666669" text-anchor="end" fill="#18354c" font-weight="normal">1480,60</text>
+<rect x="855.5" y="292.0" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="290.0" width="208.8836555560299" height="6.0" fill="#476578"/>
+<text x="1134.0" y="297.0" text-anchor="end" fill="#18354c" font-weight="normal">1467,57</text>
+<rect x="855.5" y="347.33333333333337" width="213.5" height="2.0" fill="#dce6e9"/>
+<rect x="855.5" y="345.33333333333337" width="213.5" height="6.0" fill="#476578"/>
+<text x="1134.0" y="352.33333333333337" text-anchor="end" fill="#18354c" font-weight="normal">1500,00</text>
+<text x="12" y="398" text-anchor="start" fill="#546d80" font-weight="normal">Pomarańczowy znacznik oznacza wymagane pokrycie 90%.</text>
+</g>
+</svg>
